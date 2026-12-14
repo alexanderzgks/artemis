@@ -17,7 +17,7 @@
     padding: 6px 24px 6px 12px;
     background: rgba(255, 255, 255, .85);
     /* λίγο διάφανο λευκό */
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(100px);
     /* θολώνει ό,τι περνάει από κάτω */
     border-bottom: 1px solid var(--border);
     box-shadow: 0 6px 20px -12px rgba(11, 43, 92, .35);
@@ -139,7 +139,7 @@
 }
 
 .header-nav .phone-btn {
-    display: inline-flex;
+    display: grid;
     align-items: center;
     gap: 6px;
     padding: 8px 12px;
@@ -150,18 +150,30 @@
     letter-spacing: .02em;
     color: var(--navy);
     background: var(--bg);
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
 }
 
-.header-nav .phone-btn i {
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    font-size: .85rem;
-    color: var(--bg);
-    background: var(--cyan);
+
+.header-nav .phone-btn span {
+    grid-area: 1 / 1;              /* και τα δύο span στο ίδιο κελί, το ένα πάνω στο άλλο */
+    transition: transform .25s ease;
 }
+
+.header-nav .phone-btn .after-hover {
+    transform: translateY(200%);   /* κρυμμένο από κάτω πριν το hover */
+}
+
+.header-nav .phone-btn:hover .before-hover {
+    transform: translateY(-200%);
+}
+
+.header-nav .phone-btn:hover .after-hover {
+    transform: translateY(0);
+}
+
 
 .header-nav .phone-btn:hover {
     border-color: var(--cyan);
@@ -191,10 +203,8 @@
 }
 
 /* Μεσαίες οθόνες: τα τηλέφωνα δείχνουν μόνο το εικονίδιο */
-@media (max-width: 1350px) and (min-width: 1001px) {
-    .header-nav .phone-btn { padding: 6px; }
-    .header-nav .phone-btn span { display: none; }
-    .header-nav .phone-btn i { width: 30px; height: 30px; font-size: 1rem; }
+@media (max-width: 1350px) and (min-width: 1201px) {
+    .header-nav .phone-btn { display: none;}
 }
 
 /* Φαίνεται όταν περνάς με Tab από το πληκτρολόγιο */
@@ -240,7 +250,7 @@
 }
 
 /* ---------- Header στο κινητό ---------- */
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
     .site-header { padding: 6px 12px; }
 
     .menu-toggle { display: flex; }

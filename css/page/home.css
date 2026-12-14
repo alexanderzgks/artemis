@@ -190,8 +190,6 @@
    ===================================================== */
 
 .sponsor {
-    margin-left: 50px;
-    margin-right: 50px;
     padding: 72px 0 88px;
     background: var(--bg-soft);
     scroll-margin-top: var(--header-h);   /* να μην κρύβεται κάτω από το header */

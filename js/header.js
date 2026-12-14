@@ -29,12 +29,14 @@ class SiteHeader extends HTMLElement {
 
             
                     <div class="header-actions">
-                        <a href="mailto:${SITE.email}" class="phone-btn" aria-label="Email ${SITE.email}">
-                            <span>${SITE.email}</span>
-                        </a>
-                        <a href="tel:${SITE.phone}" class="phone-btn" aria-label="Τηλέφωνο ${SITE.phone}">
-                            <span>${SITE.phone}</span>
-                        </a>
+                        <button class="phone-btn" id="nav-email" aria-label="Email ${SITE.email}">
+                            <span class="before-hover" id="nav-copy-email">${SITE.email}</span>
+                            <span class="after-hover" id="nav-text-email">Copy</span>
+                        </button>
+                        <button class="phone-btn" id="nav-phone" aria-label="Τηλέφωνο ${SITE.phone}">
+                            <span class="before-hover" id="nav-copy-phone">${SITE.phone}</span>
+                            <span class="after-hover" id="nav-text-phone">Copy</span>
+                        </button>
                         <a href="register.html" class="cta">Εγγραφή</a>
                     </div>
                 </nav>
@@ -70,8 +72,43 @@ class SiteHeader extends HTMLElement {
             }
         });
 
-        console.log("Header");
+        // Αντιγραφή email / τηλεφώνου με κλικ
+        this.setupCopy('#nav-email', '#nav-copy-email', '#nav-text-email');
+        this.setupCopy('#nav-phone', '#nav-copy-phone', '#nav-text-phone');
+    }
 
+    setupCopy(btnSelector, valueSelector, labelSelector) {
+        const btn = this.querySelector(btnSelector);
+        const value = this.querySelector(valueSelector);
+        const label = this.querySelector(labelSelector);
+        if (!btn || !value || !label) return;
+
+        btn.addEventListener('click', async (e) => {
+            e.preventDefault(); // να μην ανοίξει mail / κλήση
+
+            const text = value.textContent.trim();
+
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch {
+                // Εναλλακτικός τρόπος αν δεν υπάρχει https
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                temp.remove();
+            }
+
+            label.textContent = 'Copied!';
+            btn.classList.add('copied');
+
+            // Μετά από 1,5 δευτερόλεπτο επιστρέφει στο "Copy"
+            setTimeout(() => {
+                label.textContent = 'Copy';
+                btn.classList.remove('copied');
+            }, 1500);
+        });
     }
 }
 customElements.define('site-header', SiteHeader);
