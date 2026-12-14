@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="el">
+
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Άρτεμης '78</title>
+    <link rel="icon" type="image/png" href="assets/tab/artemis-logo-circle.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script src="js/data/site-config.js"></script>
+    <script src="js/tabs.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/footer.js"></script>
+</head>
+
+
+<body>
+    <!-- ============ header ============ -->
+    <site-header></site-header>
+
+      <main>
+        <!-- ============ welcome ============ -->
+        <section class="welcome">
+            <div class="welcome-slides" aria-hidden="true">
+                <img src="assets/slides/diadromes.webp" alt="">
+                <img src="assets/slides/petalouda.webp" alt="">
+                <img src="assets/slides/eleythero.webp" alt="">
+            </div>
+
+            <div class="welcome-content">
+                <h1>Μάθε κολύμπι.<br>Χτίσε σιγουριά.<br><span>Αγάπησε το νερό.</span></h1>
+                <p>Στη Νίκαια, τα παιδιά μαθαίνουν σωστή κολύμβηση και βρίσκουν χώρο για παιχνίδι.
+                    Γίνε κι εσύ μέλος της ομάδας.</p>
+                <div class="welcome-actions">
+                    <a class="btn btn-primary" href="register.html">Κάνε εγγραφή</a>
+                    <a class="btn btn-outline" href="schedule.html">Δες το πρόγραμμα</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="scrol-sponsor">
+            <a href="#sponsor" class="box-scrol">
+                <h2>Δείτε ποιοί μας στηρίζουν</h2>
+                <span><i class="ri-arrow-down-circle-line"></i></span>
+            </a>
+        </section>
+
+        <!-- ============ sponsor ============ -->
+        <section id="sponsor" class="sponsor" aria-labelledby="sponsor-title">
+            <div class="container">
+                <div class="sponsor-head">
+                    <p class="eyebrow">Χορηγοί</p>
+                    <h2 id="sponsor-title">Μας στηρίζουν</h2>
+                </div>
+
+                <ul class="sponsor-grid">
+                    <li class="sponsor-card">
+                        <div class="sponsor-logo">
+                            <img src="assets/sponsoring/omilos-iatrikh-diahnvsh.png"
+                                alt="Λογότυπο Όμιλος Ιατρική Διάγνωση" class="sponsor-logo-full">
+                        </div>
+                        <span class="badge">Ιατρικός χορηγός</span>
+                        <h3>Όμιλος Ιατρική Διάγνωση</h3>
+                        <p>Διαγνωστικά κέντρα</p>
+                        <a class="sponsor-link" href="#">Επισκεφθείτε <i class="ri-arrow-right-line"></i></a>
+                    </li>
+
+                    <li class="sponsor-card">
+                        <div class="sponsor-logo">
+                            <!-- Κόβουμε μόνο τη στρογγυλή φωτογραφία από την εικόνα -->
+                            <span class="sponsor-crop sponsor-crop--photo">
+                                <img src="assets/sponsoring/orthopedikos.png"
+                                    alt="Κωνσταντίνος Φραγκόπουλος">
+                            </span>
+                        </div>
+                        <span class="badge">Ιατρικός χορηγός</span>
+                        <h3>Κωνσταντίνος Φραγκόπουλος</h3>
+                        <p>Ορθοπαιδικός · Ορθοπαιδικός Χειρουργός</p>
+                        <a class="sponsor-link" href="https://www.doctoranytime.gr" target="_blank"
+                            rel="noopener">Κλείστε ραντεβού <i class="ri-arrow-right-line"></i></a>
+                    </li>
+
+                    <li class="sponsor-card">
+                        <div class="sponsor-logo">
+                            <!-- Κόβουμε μόνο το σήμα από την επαγγελματική κάρτα -->
+                            <span class="sponsor-crop sponsor-crop--card">
+                                <img src="assets/sponsoring/images.jpeg" alt="Σήμα Παναγιώτη Μακρυγιάννη">
+                            </span>
+                        </div>
+                        <span class="badge">Ιατρικός χορηγός</span>
+                        <h3>Παναγιώτης Μακρυγιάννης</h3>
+                        <p>Ειδικός Παθολόγος · Αθηνάς &amp; Βύρωνος 6, Κορυδαλλός</p>
+                        <a class="sponsor-link" href="tel:+302104955606">210 49 55 606</a>
+                    </li>
+
+                    <li class="sponsor-card">
+                        <div class="sponsor-logo">
+                            <img src="assets/sponsoring/xrusietaireia.jpg" alt="Λογότυπο Χρυσή Εταιρεία 2022"
+                                class="sponsor-logo-full sponsor-logo-full--wide">
+                        </div>
+                        <span class="badge">Χορηγός</span>
+                        <h3>Χρυσή Εταιρεία</h3>
+                        <p>[Λίγα λόγια για τον χορηγό]</p>
+                        <a class="sponsor-link" href="#">Επισκεφθείτε <i class="ri-arrow-right-line"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ footer ============ -->
+    <site-footer></site-footer>
+</body>
+
+
+</html>

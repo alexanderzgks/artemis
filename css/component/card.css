@@ -1,0 +1,82 @@
+/*========= ΚΑΡΤΕΣ =========*/
+
+/* Κάρτα δικαιολογητικού (Εγγραφή) */
+.doc {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--bg-soft);
+}
+
+.doc h3, .price h3 { font-size: 1rem; color: var(--navy); }
+.doc p { margin-top: 4px; font-size: .9rem; line-height: 1.5; color: var(--text-muted); }
+
+/* Κάρτα τιμής (Εγγραφή) */
+.price {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 190px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.price .age { font-size: .85rem; font-weight: 700; color: #0e8fb8; }
+
+.price .amount {
+    margin-top: auto;               /* η τιμή πάει πάντα κάτω */
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.price .amount small { font-size: .85rem; font-weight: 400; color: var(--text-muted); }
+
+/* Η τελευταία κάρτα: σκούρα */
+.price--featured { background: var(--navy); border-color: var(--navy); }
+.price--featured h3,
+.price--featured .amount,
+.price--featured .amount small,
+.price--featured .age { color: var(--text-on-dark); }
+
+/* Κάρτα τμήματος (Πρόγραμμα) */
+.class-card {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 6px 20px -14px rgba(11, 43, 92, .3);
+    scroll-margin-top: calc(var(--header-h) + 24px);   /* να μην κρύβεται κάτω από το header */
+}
+
+.class-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.class-card h2 { font-size: 1.35rem; color: var(--navy); }
+
+.class-card > p { margin: 14px 0 18px; color: var(--text-muted); font-size: .95rem; }
+
+/* Κουτί με κάλεσμα για δράση */
+.cta-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 56px;
+    padding: 32px;
+    border-radius: 16px;
+    background: var(--bg-soft);
+}
+
+.cta-box h2 { font-size: 1.4rem; color: var(--navy); }
+.cta-box p { margin-top: 4px; color: var(--text-muted); }
+
+@media (max-width: 640px) {
+    .cta-box { padding: 24px; }
+}

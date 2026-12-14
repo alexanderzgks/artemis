@@ -1,0 +1,411 @@
+/* =====================================================
+   LAYOUT: header, footer, container, page hero
+   ===================================================== */
+
+/*========= HEADER =========*/
+.site-header {
+    min-height: var(--header-h);
+    position: sticky;
+    /* μένει πάνω όταν κάνεις scroll, χωρίς να χρειάζεται margin στο main */
+    top: 0;
+    z-index: 100;
+    /* πάνω από το hero και τις φωτογραφίες */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 24px 6px 12px;
+    background: rgba(255, 255, 255, .85);
+    /* λίγο διάφανο λευκό */
+    backdrop-filter: blur(10px);
+    /* θολώνει ό,τι περνάει από κάτω */
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 6px 20px -12px rgba(11, 43, 92, .35);
+}
+
+
+/*========= LOGO =========*/
+.site-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 3px;
+    padding: 10px 15px;
+    border-radius: 30px;
+    border: 2px solid var(--bg);
+    transition: box-shadow 0.3s;
+}
+
+.site-logo:hover {
+    background-color: var(--bg-soft);
+    box-shadow: 0 3px 10px -3px var(--blue);
+}
+
+.site-logo img {
+    height: 56px;
+    background-color: var(--bg);
+    border-radius: 999px;
+    outline: 2px solid var(--logo);
+    outline-offset: 2px;
+    transition: outline-color 0.55s var(--ease);
+}
+
+.site-logo img:hover {
+    outline-color: var(--cyan);
+    rotate: -6deg;
+}
+
+.span-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.span-one {
+    font-family: "Oswald", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    /* κεφαλαία */
+    letter-spacing: .02em;
+    color: var(--navy);
+}
+
+.span-two {
+    margin-top: 4px;
+    font-family: "Inter", sans-serif;
+    font-size: .65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    /* αραιά γράμματα */
+    color: var(--cyan);
+}
+
+
+/*========= NAV =========*/
+/* Το nav πιάνει όλο τον χώρο: links στη μέση, κουμπιά δεξιά */
+.header-nav {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-nav ul {
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.header-nav a {
+    display: inline-block;
+    position: relative;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: .09rem;
+    color: black;
+    white-space: nowrap;
+    transition: background-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease);
+}
+
+.header-nav ul a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--navy);
+
+    transform: scale(0);
+    transform-origin: left;
+    transition: transform 1s ease;
+}
+
+.header-nav ul a:hover::after,
+.header-nav ul a.active::after { transform: scaleX(1); }
+
+
+/* ---------- Κουμπιά δεξιά (τηλέφωνα + Εγγραφή) ---------- */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-nav .phone-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--navy);
+    background: var(--bg);
+}
+
+.header-nav .phone-btn i {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: .85rem;
+    color: var(--bg);
+    background: var(--cyan);
+}
+
+.header-nav .phone-btn:hover {
+    border-color: var(--cyan);
+    background: var(--bg-soft);
+    box-shadow: 0 3px 10px -3px var(--cyan);
+}
+
+.header-actions a.cta {
+    margin-left: 4px;
+    border-radius: 10px;
+}
+
+.header-nav a.cta {
+    margin-left: 8px;
+    padding: 12px 18px;
+    border: 1.5px solid var(--navy);
+    font-weight: 600;
+    color: var(--bg-soft);
+    background-color: var(--navy);
+}
+
+.header-nav a.cta:hover {
+    background-color: var(--cyan);
+    border: 1.5px solid var(--cyan);
+    color: var(--bg);
+    box-shadow: 0 0px 22px -4px var(--cyan);
+}
+
+/* Μεσαίες οθόνες: τα τηλέφωνα δείχνουν μόνο το εικονίδιο */
+@media (max-width: 1350px) and (min-width: 1001px) {
+    .header-nav .phone-btn { padding: 6px; }
+    .header-nav .phone-btn span { display: none; }
+    .header-nav .phone-btn i { width: 30px; height: 30px; font-size: 1rem; }
+}
+
+/* Φαίνεται όταν περνάς με Tab από το πληκτρολόγιο */
+.header-nav a:focus-visible,
+.site-logo:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+/* ---------- Κουμπί μενού (hamburger) ---------- */
+.menu-toggle {
+    display: none;
+    /* κρυμμένο στον υπολογιστή */
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--navy);
+    transition: transform .3s var(--ease), opacity .3s var(--ease);
+}
+
+/* Οι 3 γραμμές γίνονται Χ όταν το μενού είναι ανοιχτό */
+.menu-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+.menu-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+/* ---------- Header στο κινητό ---------- */
+@media (max-width: 1000px) {
+    .site-header { padding: 6px 12px; }
+
+    .menu-toggle { display: flex; }
+
+    .site-logo img { height: 46px; }
+    .span-one { font-size: 1.3rem; }
+
+    /* Το μενού ανοίγει από κάτω από το header */
+    .header-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 20px -12px rgba(11, 43, 92, .35);
+
+        /* κλειστό: κρυμμένο και λίγο πιο πάνω */
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;
+    }
+
+    .menu-open .header-nav {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .header-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px;
+    }
+
+    .header-nav a {
+        display: block;
+        padding: 12px 16px;
+        border-radius: 10px;
+    }
+
+    .header-nav a.cta {
+        margin: 6px 0 0;
+        text-align: center;
+    }
+
+    /* Μέσα στο dropdown: links πάνω, κουμπιά από κάτω */
+    .header-nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .header-nav ul { margin-inline: 0; }
+
+    .header-actions {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        border-top: 1px solid var(--border);
+    }
+
+    .header-nav .phone-btn {
+        justify-content: center;
+        padding: 10px 16px;
+        border-radius: 10px;
+    }
+
+    .header-actions a.cta { margin: 4px 0 0; border-radius: 10px; }
+}
+
+
+
+/*========= PAGE HERO (πάνω μέρος κάθε σελίδας) =========*/
+.page-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 340px;
+    background: var(--bg-soft);
+}
+
+.page-hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    /* ευθυγραμμίζεται με το .container */
+    padding: 64px 40px 64px max(24px, calc(50vw - 580px));
+}
+
+.page-hero img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+}
+
+/* Hero χωρίς φωτογραφία (Επικοινωνία) */
+.page-hero--plain { grid-template-columns: 1fr; min-height: 0; }
+.page-hero--plain p { max-width: 520px; }
+
+.eyebrow {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--blue);
+}
+
+.page-hero h1 {
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(34px, 4.4vw, 56px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--navy);
+}
+
+.page-hero h1 span { color: var(--cyan); }
+
+.page-hero p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+    .page-hero { grid-template-columns: 1fr; min-height: 0; }
+    .page-hero img { order: -1; height: 240px; }     /* η φωτογραφία πάει πάνω */
+    .page-hero-text { padding: 40px 24px; }
+}
+
+
+/*========= FOOTER =========*/
+.site-footer {
+    font-family: "Inter", system-ui, sans-serif;
+    background: #071b3f;
+    color: var(--text-on-dark);
+    margin-top: 15px;
+    padding-left: 50px;
+    padding-right: 50px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 36px 0;
+}
+
+.footer-top strong {
+    font-family: "Oswald", sans-serif;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+}
+
+.footer-top p { color: #b8c4d9; font-size: .95rem; }
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    padding: 20px 0;
+    font-size: .85rem;
+    color: #8d9bb5;
+}

@@ -1,0 +1,335 @@
+/* =====================================================
+   ΑΡΧΙΚΗ ΣΕΛΙΔΑ: welcome (hero) + sponsors
+   ===================================================== */
+
+/*========= WELCOME (HERO) =========*/
+.welcome {
+    --slide-time: 6s;
+    /* πόση ώρα μένει κάθε φωτογραφία */
+    --slides: 3;
+    /* πόσες φωτογραφίες έχεις */
+
+    position: relative;
+    min-height: 600px;
+    padding: 64px 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    /* κρύβει ό,τι βγαίνει έξω όταν κάνει zoom */
+    background: var(--bg-soft);
+}
+
+/* Οι φωτογραφίες: η μία πάνω στην άλλη, στη δεξιά πλευρά */
+.welcome-slides {
+    position: absolute;
+    inset: 0 0 0 30%;
+    /* ξεκινάνε στο 30% από αριστερά */
+    overflow: hidden;
+}
+
+.welcome-slides img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    /* γεμίζει το κουτί χωρίς παραμόρφωση */
+    object-position: center;
+    opacity: 0;
+    animation: crossfade calc(var(--slide-time) * var(--slides)) linear infinite;
+}
+
+/* Κάθε φωτογραφία ξεκινά με καθυστέρηση: 0, 6s, 12s ...
+   Το -1s κάνει την πρώτη να φαίνεται από την αρχή */
+.welcome-slides img:nth-child(1) { animation-delay: -1s; }
+.welcome-slides img:nth-child(2) { animation-delay: calc(var(--slide-time) * 1 - 1s); }
+.welcome-slides img:nth-child(3) { animation-delay: calc(var(--slide-time) * 2 - 1s); }
+
+/* Για 3 φωτογραφίες: κάθε μία "έχει" το 33% του κύκλου.
+   Το scale κάνει ένα αργό zoom ώστε η εικόνα να "κινείται". */
+@keyframes crossfade {
+    0%   { opacity: 0; transform: scale(1); }
+    6%   { opacity: 1; }
+    33%  { opacity: 1; }
+    39%  { opacity: 0; transform: scale(1.08); }
+    100% { opacity: 0; transform: scale(1.08); }
+}
+
+/* Το "σβήσιμο" της φωτογραφίας προς τα αριστερά */
+.welcome::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            var(--bg-soft) 0%,
+            var(--bg-soft) 30%,
+            /* συμπαγές εκεί που είναι το κείμενο */
+            rgba(242, 246, 255, .85) 42%,
+            rgba(242, 246, 255, 0) 65%
+            /* διάφανο από εδώ και δεξιά */
+        );
+    pointer-events: none;
+}
+
+/* Το κείμενο πάνω από όλα */
+.welcome-content {
+    position: relative;
+    z-index: 1;
+    width: min(1160px, 100% - 48px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.welcome-content > * { max-width: 560px; }
+
+.welcome h1 {
+    max-width: 640px;
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(34px, 4.6vw, 60px);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--navy);
+}
+
+.welcome h1 span { color: var(--cyan); }
+
+.welcome p {
+    font-family: "Inter", sans-serif;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.welcome-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Κινητό ---------- */
+@media (max-width: 900px) {
+    .welcome {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+        min-height: 0;
+    }
+
+    .welcome-slides {
+        position: relative;
+        /* οι φωτογραφίες πάνε από πάνω */
+        inset: auto;
+        height: 300px;
+    }
+
+    .welcome::after {
+        /* σβήσιμο από κάτω προς τα πάνω */
+        inset: 0 0 auto 0;
+        height: 300px;
+        background: linear-gradient(180deg, rgba(242, 246, 255, 0) 60%, var(--bg-soft) 100%);
+    }
+
+    .welcome-content { padding: 8px 0 48px; }
+}
+
+/* Όποιος έχει κλείσει τα animations */
+@media (prefers-reduced-motion: reduce) {
+    .welcome-slides img { animation: none; }
+    .welcome-slides img:first-child { opacity: 1; }
+}
+
+/* ========= Srol to Sponcor ========= */
+.scrol-sponsor{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 230px;
+}
+
+.box-scrol{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 30px;
+    border-radius: 10px;
+    color: var(--navy);
+    transition: background-color .3s var(--ease), color .3s var(--ease) ,box-shadow .3s var(--ease);
+}
+
+.box-scrol i{
+    font-size: 3rem;
+    color: var(--cyan);
+}
+
+.box-scrol span {
+    animation: bounce 1.5s infinite;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(-8px); }
+    50%      { transform: translateY(8px); }
+}
+
+.box-scrol:hover{
+    border: 2px solid var(--navy);
+    box-shadow: 0 3px 10px -3px var(--navy);
+}
+
+@media (max-width: 768px) {
+    .scrol-sponsor {
+        display: none;
+    }
+}
+
+
+/* =====================================================
+   ΧΟΡΗΓΟΙ (Αρχική): κάρτες χορηγών
+   ===================================================== */
+
+.sponsor {
+    margin-left: 50px;
+    margin-right: 50px;
+    padding: 72px 0 88px;
+    background: var(--bg-soft);
+    scroll-margin-top: var(--header-h);   /* να μην κρύβεται κάτω από το header */
+}
+
+/* Τίτλος ενότητας */
+.sponsor-head {
+    max-width: 560px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.sponsor-head h2 {
+    margin-top: 8px;
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--navy);
+}
+
+.sponsor-head > p:last-child {
+    margin-top: 8px;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+}
+
+/* Πλέγμα: 4 → 2 → 1 στήλες */
+.sponsor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+/* Κάρτα */
+.sponsor-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg);
+    box-shadow: 0 6px 20px -14px rgba(11, 43, 92, .3);
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+
+.sponsor-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px -16px rgba(11, 43, 92, .45);
+}
+
+.sponsor-card h3 {
+    margin-top: 2px;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    color: var(--navy);
+}
+
+.sponsor-card p {
+    font-size: .9rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+/* Το link πάει πάντα κάτω */
+.sponsor-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.sponsor-link i { transition: transform .25s var(--ease); }
+.sponsor-link:hover { color: var(--navy); }
+.sponsor-link:hover i { transform: translateX(3px); }
+
+/* ========= Κουτί λογότυπου ========= */
+.sponsor-logo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 110px;
+    margin-bottom: 6px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--bg-soft);
+}
+
+/* Ολόκληρη εικόνα με λευκό περιθώριο: τη μεγαλώνουμε και κρύβεται το περιθώριο */
+.sponsor-logo-full {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    height: 140px;
+    width: auto;
+    max-width: none;
+    mix-blend-mode: multiply;   /* το λευκό φόντο της εικόνας «χάνεται» */
+}
+
+.sponsor-logo-full--wide { height: 170px; }
+
+/* Κόψιμο ενός κομματιού της εικόνας σε κύκλο.
+   --h: ύψος εικόνας, --x/--y: κέντρο του κομματιού (σε px, στο ύψος --h) */
+.sponsor-crop {
+    position: relative;
+    width: var(--d);
+    height: var(--d);
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.sponsor-crop img {
+    position: absolute;
+    left: calc(var(--d) / 2 - var(--x));
+    top: calc(var(--d) / 2 - var(--y));
+    height: var(--h);
+    width: auto;
+    max-width: none;
+}
+
+/* Φωτογραφία γιατρού (doctoranytime, 1200x630) */
+.sponsor-crop--photo { --d: 88px; --h: 286px; --x: 272px; --y: 126px; }
+
+/* Σήμα από την επαγγελματική κάρτα (307x180) */
+.sponsor-crop--card { --d: 64px; --h: 180px; --x: 156px; --y: 34px; }
+.sponsor-crop--card img { mix-blend-mode: multiply; }
+.sponsor-crop--card { border-radius: 0; }
+
+@media (max-width: 640px) {
+    .sponsor { padding: 56px 0 64px; }
+}

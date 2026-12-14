@@ -1,0 +1,74 @@
+/* =====================================================
+   ΠΡΟΓΡΑΜΜΑ
+   ===================================================== */
+
+@import "/css/component/card.css";
+@import "/css/component/form.css";
+@import "/css/component/badge.css";
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 48px 0 28px;
+}
+
+.tabs a {
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: .95rem;
+    color: var(--navy);
+    transition: background-color .3s var(--ease);
+}
+
+.tabs a:hover { background: var(--bg-soft); }
+.tabs a.active { background: var(--navy); border-color: var(--navy); color: var(--text-on-dark); }
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.times li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    font-weight: 500;
+}
+
+.times strong { color: var(--navy); white-space: nowrap; }
+
+@media (max-width: 900px) {
+    .schedule-grid { grid-template-columns: 1fr; }
+}
+
+/* Τα κουτιά του προγράμματος μέσα στο hero, 2 × 2 δίπλα στη φωτογραφία */
+.schedule-hero { grid-template-columns: 3fr 2fr; }   /* πιο φαρδιά η αριστερή στήλη */
+
+.schedule-hero .page-hero-text { padding: 48px 32px 48px max(24px, calc(50vw - 700px)); }
+
+.schedule-hero .schedule-grid {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+}
+
+.schedule-hero .class-card { padding: 22px; background: #fff; }
+
+/* σε μικρότερες οθόνες δεν χωράνε 2 δίπλα: μία στήλη */
+@media (max-width: 1200px) {
+    .schedule-hero { grid-template-columns: 1fr 1fr; }
+    .schedule-hero .schedule-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+    .schedule-hero { grid-template-columns: 1fr; }
+    .schedule-hero .page-hero-text { padding: 32px 24px; }
+}
+
+.schedule-hero + .container .cta-box { margin-top: 48px; }

@@ -1,0 +1,16 @@
+/* =====================================================
+   ΚΕΝΤΡΙΚΟ ΑΡΧΕΙΟ: μόνο imports, η σειρά μετράει!
+   ===================================================== */
+
+/* 1. Βάση */
+@import "./variables.css";
+@import "./reset.css";
+
+/* 2. Layout (header, footer, container, page hero) */
+@import "./layout.css";
+
+/* 4. Σελίδες (στυλ μόνο για μία σελίδα) */
+@import "./page/home.css";
+@import "./component/button.css";
+@import "./page/registration.css";
+
