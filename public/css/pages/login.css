@@ -1,0 +1,18 @@
+/* =====================================================
+   ΣΥΝΔΕΣΗ
+   ===================================================== */
+
+@import "../components/form.css";
+
+.login {
+    width: min(460px, 100% - 48px);
+    min-height: calc(100vh - 210px);
+    margin: 0 auto;
+    padding: 56px 0;
+    font-family: var(--font-body);
+}
+
+.login .form-card > p:first-child { margin-top: 0; }
+.login .btn { width: 100%; }
+
+.form-card > .form-error { margin: 18px 0 0; color: #c0392b; font-weight: 700; }

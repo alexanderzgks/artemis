@@ -1,0 +1,38 @@
+/* =====================================================
+   ΠΡΟΓΡΑΜΜΑ
+   ===================================================== */
+
+@import "../components/card.css";
+@import "../components/photo-card.css";
+
+.schedule { padding: 80px 0; }
+
+.schedule-wrap {
+    width: min(1160px, 100% - 48px);
+    margin-inline: auto;
+}
+
+/* Μέρες και ώρες, στο κάτω μέρος της κάρτας */
+.times {
+    width: 100%;
+    margin-top: 8px;
+    padding-inline: 18px;
+}
+
+.times li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    font-size: .9rem;
+    color: var(--text);
+}
+
+.times li:last-child { padding-bottom: 0; }
+
+.times strong { font-size: 1.05rem; color: var(--navy); white-space: nowrap; }
+
+@media (max-width: 900px) {
+    .schedule { padding: 56px 0; }
+}

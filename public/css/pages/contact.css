@@ -1,0 +1,29 @@
+/* =====================================================
+   ΕΠΙΚΟΙΝΩΝΙΑ
+   ===================================================== */
+
+@import "../components/form.css";
+@import "../components/contact-info.css";
+
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    margin-top: 64px;
+    align-items: start;
+    margin-left: 150px;
+    margin-right: 150px;
+}
+
+.contact h2 {
+    font-size: 1.6rem;
+    color: var(--navy);
+}
+
+@media (max-width: 900px) {
+    .contact {
+        grid-template-columns: 1fr;
+        margin-left: 30px;
+        margin-right: 30px;
+    }
+}

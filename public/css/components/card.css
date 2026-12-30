@@ -1,0 +1,35 @@
+/* =====================================================
+   ΚΑΡΤΕΣ: δικαιολογητικά, κουτί «κάλεσμα για δράση»
+   ===================================================== */
+
+/* Κάρτα δικαιολογητικού (Εγγραφή) */
+.doc {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--bg-soft);
+}
+
+.doc h3 { font-size: 1rem; color: var(--navy); }
+.doc p { margin-top: 4px; font-size: .9rem; line-height: 1.5; color: var(--text-muted); }
+
+/* Κουτί με κάλεσμα για δράση */
+.cta-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 56px;
+    padding: 32px;
+    border-radius: 16px;
+    background: var(--bg-soft);
+}
+
+.cta-box h2 { font-size: 1.4rem; color: var(--navy); }
+.cta-box p { margin-top: 4px; color: var(--text-muted); }
+
+@media (max-width: 640px) {
+    .cta-box { padding: 24px; }
+}

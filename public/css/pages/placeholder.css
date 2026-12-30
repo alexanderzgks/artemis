@@ -1,0 +1,15 @@
+/* Προσωρινή εμφάνιση για σελίδες που δεν έχουν ακόμα περιεχόμενο */
+
+.placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    min-height: calc(100vh - 210px);  /* όλη η οθόνη εκτός από header και footer */
+    padding: 56px 24px;
+    text-align: center;
+}
+
+.placeholder .section-head { margin-bottom: 0; }
+.placeholder p { color: var(--text-muted); }

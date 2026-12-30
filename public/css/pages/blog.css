@@ -1,0 +1,95 @@
+/* =====================================================
+   BLOG: φωτογραφία με τίτλο και λίστα άρθρων
+   ===================================================== */
+
+@import "../components/news.css";
+
+.news-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: 64px 24px;
+    overflow: hidden;
+    background: var(--navy);
+}
+
+.news-hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+}
+
+/* Σκούρο φίλτρο, για να διαβάζονται τα λευκά γράμματα */
+.news-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 29, 64, .68);
+}
+
+.news-hero-text {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    text-align: center;
+    color: var(--text-on-dark);
+}
+
+.news-hero h1 {
+    font-family: var(--font-title);
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.news-hero p { margin-top: 16px; font-size: 1.15rem; line-height: 1.6; }
+
+.news-title {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.4rem;
+    color: var(--navy);
+}
+
+/* Άρθρο: ημερομηνία | εικόνα | κείμενο */
+.news-row {
+    display: grid;
+    grid-template-columns: 90px 1.1fr 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.news-row--no-image { grid-template-columns: 90px 1fr; }
+
+.news-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.news-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.news-text h3 { font-size: 1.4rem; line-height: 1.3; color: var(--navy); }
+.news-text p { margin: 14px 0 24px; line-height: 1.7; color: var(--text-muted); }
+
+.news-link {
+    margin-top: auto;
+    padding: 18px 0 4px;
+    border-top: 1px solid var(--border);
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.news-link:hover { color: var(--blue); }
+.news-arrow { display: inline-block; margin-left: 12px; transition: transform .3s var(--ease); }
+.news-link:hover .news-arrow { transform: translateX(6px); }
+
+@media (max-width: 760px) {
+    .news-hero { min-height: 280px; }
+    .news-row, .news-row--no-image { grid-template-columns: 1fr; gap: 18px; padding: 32px 0; }
+}

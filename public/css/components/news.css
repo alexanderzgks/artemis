@@ -1,0 +1,64 @@
+/* =====================================================
+   ΝΕΑ: κοινά για τη λίστα (blog) και το άρθρο (article)
+   ===================================================== */
+
+.news { font-family: var(--font-body); color: var(--text); }
+
+.news-wrap {
+    width: min(1160px, 100% - 48px);
+    margin: 0 auto;
+    padding: 48px 0 64px;
+}
+
+/* Ημερομηνία σε στήλη: μήνας, μικρή γραμμή, μεγάλη ημέρα, έτος */
+.news-date-parts { display: flex; flex-direction: column; color: var(--navy); }
+
+.news-month { font-weight: 700; letter-spacing: .1em; }
+
+.news-month::after {
+    content: "";
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 10px 0;
+    background: var(--cyan);
+}
+
+.news-day { font-family: var(--font-title); font-size: 2.6rem; font-weight: 800; line-height: 1; }
+.news-year { margin-top: 8px; font-size: .85rem; color: var(--text-muted); }
+
+/* Μηνύματα. Μένουν πάντα στη σελίδα, για να τα διαβάζουν οι αναγνώστες οθόνης */
+.news-status { color: var(--text-muted); }
+.news-status:not(:empty) { padding: 40px 0; text-align: center; }
+
+.demo-note:not(:empty) {
+    margin: 20px 0;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: var(--cyan-soft);
+    color: var(--navy);
+    font-weight: 700;
+}
+
+/* Παλαιότερα / Νεότερα / Πίσω */
+.news-pages {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 32px;
+}
+
+.news-pages a { padding: 6px 0; font-weight: 700; color: var(--navy); }
+.news-pages a:hover { color: var(--blue); text-decoration: underline; }
+.news-pages a[hidden] { display: none; }
+#newer { margin-left: auto; }
+
+@media (max-width: 760px) {
+    /* Η ημερομηνία γίνεται μία γραμμή */
+    .news-date-parts { flex-direction: row; align-items: baseline; gap: 10px; }
+    .news-month { order: 2; }
+    .news-month::after { display: none; }
+    .news-day { font-size: 2rem; }
+    .news-year { order: 3; margin-top: 0; }
+}

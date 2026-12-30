@@ -1,0 +1,29 @@
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.site-footer {
+    font-family: "Inter", system-ui, sans-serif;
+    background: #071b3f;
+    color: var(--text-on-dark);
+    margin-top: 15px;
+    padding-left: 50px;
+    padding-right: 50px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 36px 0;
+}
+
+.footer-top strong {
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    text-transform: uppercase;
+}
+
+.footer-top p { color: #b8c4d9; font-size: .95rem; }

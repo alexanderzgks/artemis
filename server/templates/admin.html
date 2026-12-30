@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Διαχείριση | Άρτεμης '78</title>
+    <link rel="icon" type="image/png" href="assets/logo/artemis-logo-circle.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages/admin.css">
+    <script src="js/config.js"></script>
+    <script src="js/page/header.js"></script>
+    <script src="js/page/footer.js"></script>
+    <script src="js/page/admin.js" defer></script>
+</head>
+
+<body>
+    <site-header></site-header>
+
+    <main class="admin" id="main" tabindex="-1">
+        <div class="admin-top">
+            <h1>Διαχείριση άρθρων</h1>
+            <form method="post" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <span>Χρήστης: <strong>{{ g.user.username }}</strong></span>
+                <button class="btn btn-outline" type="submit">Αποσύνδεση</button>
+            </form>
+        </div>
+
+        <!-- το γεμίζει το admin.js μετά από επιτυχία -->
+        <p id="success" role="status"></p>
+        <noscript><p class="form-error">Η διαχείριση χρειάζεται ενεργή JavaScript.</p></noscript>
+
+        <!-- ============ φόρμα άρθρου ============ -->
+        <section class="form-card">
+            <h2>{{ "Επεξεργασία άρθρου" if article else "Νέο άρθρο" }}</h2>
+            <p>Τα πεδία με * είναι υποχρεωτικά. Η ημερομηνία μπαίνει αυτόματα.</p>
+
+            <!-- Το στέλνει το admin.js στο API. Με data-id αλλάζει άρθρο, χωρίς data-id φτιάχνει νέο. -->
+            <form id="article-form" method="post" {% if article %}data-id="{{ article.id }}"{% endif %}>
+                <div class="field">
+                    <label for="title">Τίτλος <span aria-hidden="true">*</span></label>
+                    <input id="title" name="title" type="text" value="{{ article.title }}" maxlength="{{ title_max }}" required>
+                </div>
+
+                <div class="field">
+                    <label for="body">Κείμενο <span aria-hidden="true">*</span></label>
+                    <textarea id="body" name="body" rows="12" maxlength="{{ body_max }}"
+                        aria-describedby="body-help" required>
+{{ article.body }}</textarea>
+                    <small id="body-help">Άφησε μια κενή γραμμή για νέα παράγραφο.</small>
+                </div>
+
+                {% if article and article.image %}
+                <div class="current-image">
+                    <img src="{{ url_for('uploads', filename=article.image) }}" alt="Η τωρινή εικόνα του άρθρου">
+                    <label><input type="checkbox" name="remove_image" value="1"> Αφαίρεση εικόνας</label>
+                </div>
+                {% endif %}
+
+                <div class="field">
+                    <label for="image">{{ "Αλλαγή εικόνας" if article and article.image else "Εικόνα" }} (προαιρετικό)</label>
+                    <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp"
+                        aria-describedby="image-help">
+                    <small id="image-help">JPG, PNG ή WebP, έως 5 MB.</small>
+                </div>
+
+                <div class="admin-actions">
+                    <button class="btn btn-primary" type="submit">{{ "Αποθήκευση αλλαγών" if article else "Δημοσίευση" }}</button>
+                    {% if article %}<a class="btn btn-outline" href="{{ url_for('admin') }}">Ακύρωση</a>{% endif %}
+                </div>
+            </form>
+
+            <div id="form-errors" role="alert" tabindex="-1"></div>
+        </section>
+
+        <!-- ============ λίστα άρθρων ============ -->
+        <section class="admin-list">
+            <h2>Δημοσιευμένα άρθρα</h2>
+            <div id="list-errors" role="alert" tabindex="-1"></div>
+            {% if articles %}
+            <ul>
+                {% for item in articles %}
+                <li>
+                    <div>
+                        <h3>{{ item.title }}</h3>
+                        <time datetime="{{ item.created_at }}Z">{{ item.created_at | greek_date }}</time>
+                    </div>
+                    <div class="admin-actions">
+                        <a class="btn btn-outline" href="article.html?id={{ item.id }}">Προβολή<span class="visually-hidden">: {{ item.title }}</span></a>
+                        <a class="btn btn-outline" href="{{ url_for('admin', edit=item.id) }}">Επεξεργασία<span class="visually-hidden">: {{ item.title }}</span></a>
+                        <button class="btn btn-danger" type="button" data-id="{{ item.id }}"
+                            data-title="{{ item.title }}">Διαγραφή<span class="visually-hidden">: {{ item.title }}</span></button>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>Δεν υπάρχουν ακόμα άρθρα.</p>
+            {% endif %}
+        </section>
+    </main>
+
+    <site-footer></site-footer>
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<!-- ==================================== -->
+<!-- ============ HEAD ============ -->
+<!-- ==================================== -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Άρτεμης '78</title>
+    <link rel="icon" type="image/png" href="assets/logo/artemis-logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script src="js/config.js"></script>
+    <script src="js/page/header.js"></script>
+    <script src="js/page/footer.js"></script>
+    <script src="js/page/slides.js"></script>
+</head>
+
+
+<!-- ==================================== -->
+<!-- ============ BODY ============ -->
+<!-- ==================================== -->
+
+<body>
+    <!-- ============ header ============ -->
+    <site-header></site-header>
+
+    <!-- ============ main ============ -->
+    <main id="main" tabindex="-1">
+        <!-- ============ welcome ============ -->
+        <section class="welcome">
+            <div class="welcome-slides" aria-hidden="true">
+                <img src="assets/slides/petalouda.webp" alt="">
+                <img src="assets/slides/diadromes.webp" alt="">
+                <img src="assets/slides/eleythero.webp" alt="">
+            </div>
+
+            <button class="slides-toggle" type="button">
+                <i class="ri-pause-fill" aria-hidden="true"></i>
+                <span class="slides-toggle-text">Παύση</span>
+                <span class="visually-hidden">εναλλαγής φωτογραφιών</span>
+            </button>
+
+            <div class="welcome-content">
+                <h1>Μάθε κολύμπι.<br>Χτίσε σιγουριά.<br><span>Αγάπησε το νερό.</span></h1>
+                <p>Στη Νίκαια, τα παιδιά μαθαίνουν σωστή κολύμβηση και βρίσκουν χώρο για παιχνίδι.
+                    Γίνε κι εσύ μέλος της ομάδας.</p>
+                <div class="welcome-actions">
+                    <a class="btn btn-primary" href="register.html">Κάνε εγγραφή</a>
+                    <a class="btn btn-outline" href="schedule.html">Δες το πρόγραμμα</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="scrol-sponsor">
+            <a href="#sponsor" class="box-scrol">
+                <strong>Δείτε ποιοί μας στηρίζουν</strong>
+                <span><i class="ri-arrow-down-circle-line" aria-hidden="true"></i></span>
+            </a>
+        </section>
+
+        <!-- ============ sponsor ============ -->
+        <section id="sponsor" class="sponsor" aria-labelledby="sponsor-title">
+            <div class="container">
+                <div class="sponsor-head">
+                    <p class="eyebrow">Χορηγοί</p>
+                    <h2 id="sponsor-title">Μας στηρίζουν</h2>
+                </div>
+
+                <ul class="sponsor-grid">
+                    <li class="sponsor-card">
+                        <div class="sponsor-logo">
+                            <img src="assets/sponsors/omilos-iatrikh-diahnvsh.png"
+                                alt="Λογότυπο Όμιλος Ιατρική Διάγνωση" class="sponsor-logo-full">
+                            <span class="sponsor-icon" aria-hidden="true"><i class="ri-microscope-line" aria-hidden="true"></i></span>
+                        </div>
+                        <h3>Όμιλος Ιατρική Διάγνωση</h3>
+                        <span class="sponsor-role">Ιατρικός χορηγός</span>
+                        <p>Διαγνωστικά κέντρα</p>
+                        <a class="sponsor-link" href="#">Επισκεφθείτε<span class="visually-hidden"> τον Όμιλο Ιατρική Διάγνωση</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    </li>
+
+                    <li class="sponsor-card">
+                        <div class="sponsor-logo">
+                            <!-- Κόβουμε μόνο τη στρογγυλή φωτογραφία από την εικόνα -->
+                            <span class="sponsor-crop sponsor-crop--photo">
+                                <img src="assets/sponsors/orthopedikos.png" alt="Φωτογραφία του Κωνσταντίνου Φραγκόπουλου">
+                            </span>
+                            <span class="sponsor-icon" aria-hidden="true"><i class="ri-first-aid-kit-line" aria-hidden="true"></i></span>
+                        </div>
+                        <h3>Κωνσταντίνος Φραγκόπουλος</h3>
+                        <span class="sponsor-role">Ιατρικός χορηγός</span>
+                        <p>Ορθοπαιδικός · Ορθοπαιδικός Χειρουργός</p>
+                        <a class="sponsor-link" href="https://www.doctoranytime.gr" target="_blank"
+                            rel="noopener">Κλείστε ραντεβού<span class="visually-hidden"> με τον Κωνσταντίνο Φραγκόπουλο (ανοίγει σε νέα καρτέλα)</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    </li>
+
+                    <li class="sponsor-card">
+                        <div class="sponsor-logo">
+                            <!-- Κόβουμε μόνο το σήμα από την επαγγελματική κάρτα -->
+                            <span class="sponsor-crop sponsor-crop--card">
+                                <img src="assets/sponsors/images.jpeg" alt="Σήμα Παναγιώτη Μακρυγιάννη">
+                            </span>
+                            <span class="sponsor-icon" aria-hidden="true"><i class="ri-stethoscope-line" aria-hidden="true"></i></span>
+                        </div>
+                        <h3>Παναγιώτης Μακρυγιάννης</h3>
+                        <span class="sponsor-role">Ιατρικός χορηγός</span>
+                        <p>Ειδικός Παθολόγος · Αθηνάς &amp; Βύρωνος 6, Κορυδαλλός</p>
+                        <a class="sponsor-link" href="tel:+302104955606">210 49 55 606</a>
+                    </li>
+
+                    <li class="sponsor-card">
+                        <div class="sponsor-logo">
+                            <img src="assets/sponsors/xrusietaireia.jpg" alt="Λογότυπο Χρυσή Εταιρεία 2022"
+                                class="sponsor-logo-full sponsor-logo-full--wide">
+                            <span class="sponsor-icon" aria-hidden="true"><i class="ri-vip-diamond-line" aria-hidden="true"></i></span>
+                        </div>
+                        <h3>Χρυσή Εταιρεία</h3>
+                        <span class="sponsor-role">Χορηγός</span>
+                        <p>-</p>
+                        <a class="sponsor-link" href="#">Επισκεφθείτε<span class="visually-hidden"> τη Χρυσή Εταιρεία</span> <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ footer ============ -->
+    <site-footer></site-footer>
+</body>
+
+</html>

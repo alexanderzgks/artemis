@@ -1,0 +1,55 @@
+/* =====================================================
+   ΠΡΟΣΒΑΣΙΜΟΤΗΤΑ (WCAG 2.2 AA): ισχύει σε όλες τις σελίδες
+   ===================================================== */
+
+/* Κείμενο μόνο για αναγνώστες οθόνης */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Ορατό focus σε ό,τι φτάνει το πληκτρολόγιο */
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* Το main παίρνει focus μόνο από το skip link, δεν χρειάζεται πλαίσιο */
+main:focus { outline: none; }
+
+/* «Μετάβαση στο περιεχόμενο»: εμφανίζεται με το πρώτο Tab */
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 200;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: var(--navy);
+    color: var(--text-on-dark);
+    font-family: var(--font-body);
+    font-weight: 700;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+/* Το sticky header να μην κρύβει το στοιχείο που έχει focus ή τον στόχο ενός link */
+html { scroll-padding-top: 108px; }
+
+/* Όποιος έχει κλείσει τα animations στη συσκευή του */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

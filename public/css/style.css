@@ -1,0 +1,18 @@
+/* =====================================================
+   ΚΟΙΝΑ ΓΙΑ ΟΛΕΣ ΤΙΣ ΣΕΛΙΔΕΣ: μόνο imports, η σειρά μετράει
+   Κάθε σελίδα φορτώνει επιπλέον το δικό της pages/*.css
+   ===================================================== */
+
+/* 1. Βάση */
+@import "./base/variables.css";
+@import "./base/reset.css";
+@import "./base/a11y.css";
+
+/* 2. Σκελετός σελίδας */
+@import "./layout/header.css";
+@import "./layout/page-hero.css";
+@import "./layout/footer.css";
+
+/* 3. Κομμάτια που υπάρχουν σχεδόν παντού */
+@import "./components/button.css";
+@import "./components/section-head.css";

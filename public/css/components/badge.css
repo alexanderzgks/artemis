@@ -1,0 +1,37 @@
+/* =====================================================
+   ΕΙΚΟΝΙΔΙΑ ΚΑΙ BADGES
+   ===================================================== */
+
+/* Μικρό εικονίδιο μέσα σε γαλάζιο κύκλο */
+.icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--cyan-soft);
+    color: var(--cyan-dark);
+}
+
+.icon svg { width: 20px; height: 20px; }
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--cyan-soft);
+    color: var(--cyan-dark);
+    font-size: .8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.group {
+    margin-left: 8px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--cyan-soft);
+    color: var(--cyan-dark);
+    font-size: .75rem;
+    font-weight: 700;
+}

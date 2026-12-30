@@ -1,0 +1,38 @@
+/* =====================================================
+   ΣΤΟΙΧΕΙΑ ΕΠΙΚΟΙΝΩΝΙΑΣ: στυλ του <site-contact>
+   ===================================================== */
+
+@import "./badge.css";
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin: 24px 0 32px;
+}
+
+.info-list li {
+    display: flex;
+    gap: 16px;
+}
+
+.info-list .label {
+    display: block;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.info-list p {
+    margin-top: 2px;
+    line-height: 1.5;
+}
+
+.map {
+    width: 100%;
+    height: 280px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
