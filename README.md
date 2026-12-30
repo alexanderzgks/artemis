@@ -51,17 +51,6 @@ MAIL_TO=το-email-που-παραλαμβάνει@example.com
 Ο κωδικός εφαρμογής φτιάχνεται στο https://myaccount.google.com/apppasswords και θέλει
 επαλήθευση σε 2 βήματα. Δεν είναι ο κανονικός κωδικός του Gmail. Μετά, επανεκκίνησε τον server.
 
-## Εκκίνηση στον υπολογιστή σου (Linux)
-
-```bash
-sudo apt install python3-venv      # μόνο αν λείπει
-cd server
-python3 -m venv .venv
-source .venv/bin/activate          # σε κάθε νέο τερματικό
-pip install -r requirements.txt
-python3 server.py create-user
-python3 server.py
-```
 
 Μετά άνοιξε το http://127.0.0.1:8000. Σταματάς τον server με `Ctrl+C`.
 
