@@ -11,10 +11,13 @@ import os
 import re
 import secrets
 import shutil
+import smtplib
 import sqlite3
+import ssl
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from email.message import EmailMessage
 from functools import wraps
 from getpass import getpass
 from pathlib import Path
@@ -50,6 +53,22 @@ IMAGE_MAX_BYTES = 5 * 1024 * 1024
 IMAGE_MAX_PIXELS = 50_000_000  # μικρό αρχείο μπορεί να κρύβει τεράστια εικόνα
 IMAGE_TYPES = {"JPEG": ".jpg", "PNG": ".png", "WEBP": ".webp"}
 
+# Φόρμα επικοινωνίας. Τα ίδια όρια και τμήματα έχει και το contact-form.js.
+CONTACT_NAME_MAX = 60
+CONTACT_EMAIL_MAX = 100
+CONTACT_MESSAGE_MAX = 1000
+CONTACTS_PER_HOUR = 30
+CONTACT_GROUPS = [
+    "Δεν είμαι σίγουρος/η",
+    "Μικρή Πισίνα (5–7)",
+    "Ακαδημίες Μεγάλης Πισίνας (8–11)",
+    "Προαγωνιστική (12–13)",
+    "Αγωνιστική (14+)",
+]
+EMAIL_PATTERN = re.compile(
+    r"[A-Za-z0-9_%+-]+(\.[A-Za-z0-9_%+-]+)*@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}")
+contact_times = []  # πότε στάλθηκαν τα τελευταία μηνύματα, για το όριο ανά ώρα
+
 # Λογαριασμός της εντολής demo. Ο κωδικός είναι δημόσιος, μόνο για δοκιμές.
 DEMO_USERNAME = "demo"
 DEMO_PASSWORD = "artemis-demo-2026"
@@ -73,6 +92,13 @@ app = Flask(__name__, static_folder=PUBLIC_DIR, static_url_path="")
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
 if not app.config["SECRET_KEY"]:
     raise RuntimeError("Λείπει το SECRET_KEY από το αρχείο server/.env")
+
+# Από ποιο email φεύγουν τα μηνύματα της φόρμας και σε ποιο πηγαίνουν.
+# Αν λείπουν, το μήνυμα απλώς τυπώνεται στο τερματικό.
+MAIL_HOST = os.environ.get("MAIL_HOST") or "smtp.gmail.com"
+MAIL_USER = os.environ.get("MAIL_USER")
+MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD")
+MAIL_TO = os.environ.get("MAIL_TO")
 
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,    # η JavaScript δεν διαβάζει το cookie
@@ -179,7 +205,7 @@ def load_user():
 
 # Ελέγχει το token σε κάθε POST, PUT και DELETE. Μπαίνει μετά το load_user,
 # ώστε σε λάθος token να ξέρουμε αν ο χρήστης είναι συνδεδεμένος.
-CSRFProtect(app)
+csrf = CSRFProtect(app)
 
 
 def login_required(view):
@@ -501,6 +527,98 @@ def api_delete_article(article_id):
     db.commit()
     delete_image(article["image"])
     return "", 204  # πέτυχε, δεν υπάρχει κάτι να στείλουμε
+
+
+# ---------- API: φόρμα επικοινωνίας, για όλους ----------
+
+def read_contact_fields():
+    """Διαβάζει και ελέγχει τη φόρμα. Επιστρέφει (στοιχεία, μήνυμα λάθους)."""
+    fields = {
+        "name": " ".join(request.form.get("name", "").split()),
+        "email": request.form.get("email", "").strip(),
+        "phone": re.sub(r"[\s.-]", "", request.form.get("phone", "")),
+        "group": request.form.get("group", ""),
+        "message": request.form.get("message", "").replace("\r\n", "\n").strip(),
+    }
+    fields["phone"] = re.sub(r"^(\+30|0030)", "", fields["phone"])
+
+    errors = []
+    name = fields["name"]
+    if (not 5 <= len(name) <= CONTACT_NAME_MAX or " " not in name
+            or not all(c.isalpha() or c in " '.-" for c in name)):
+        errors.append("Γράψε όνομα και επώνυμο, μόνο με γράμματα.")
+    if len(fields["email"]) > CONTACT_EMAIL_MAX or not EMAIL_PATTERN.fullmatch(fields["email"]):
+        errors.append("Το email δεν είναι έγκυρο.")
+    # Το τηλέφωνο είναι προαιρετικό
+    if fields["phone"] and not re.fullmatch(r"2[0-9]{9}|69[0-9]{8}", fields["phone"]):
+        errors.append("Το τηλέφωνο δεν είναι έγκυρο.")
+    if fields["group"] not in CONTACT_GROUPS:
+        errors.append("Διάλεξε τμήμα από τη λίστα.")
+    if not 5 <= len(fields["message"]) <= CONTACT_MESSAGE_MAX:
+        errors.append(f"Το μήνυμα πρέπει να έχει 5 έως {CONTACT_MESSAGE_MAX} χαρακτήρες.")
+    elif len(re.findall(r"https?://|www\.", fields["message"], re.IGNORECASE)) > 1:
+        errors.append("Το μήνυμα έχει πολλά links.")
+    return fields, " ".join(errors)
+
+
+def too_many_contacts():
+    """Όριο για όλο το site, ώστε κανείς να μη γεμίσει το email της ομάδας."""
+    now = time.time()
+    contact_times[:] = [t for t in contact_times if now - t < 3600]
+    if len(contact_times) >= CONTACTS_PER_HOUR:
+        return True
+    contact_times.append(now)
+    return False
+
+
+def make_email(fields):
+    email = EmailMessage()
+    email["Subject"] = "Νέο μήνυμα από το site του Άρτεμις '78"
+    email["From"] = MAIL_USER
+    email["To"] = MAIL_TO
+    email["Reply-To"] = fields["email"]  # η «Απάντηση» πηγαίνει στον επισκέπτη
+    email.set_content(contact_text(fields))
+    return email
+
+
+def contact_text(fields):
+    return (f"Ονοματεπώνυμο: {fields['name']}\n"
+            f"Email: {fields['email']}\n"
+            f"Τηλέφωνο: {fields['phone'] or '-'}\n"
+            f"Τμήμα: {fields['group']}\n\n"
+            f"{fields['message']}\n")
+
+
+# Χωρίς CSRF token: η φόρμα είναι δημόσια και δεν χρησιμοποιεί τη σύνδεση.
+@app.post("/api/contact")
+@csrf.exempt
+def api_contact():
+    success = "Το μήνυμα στάλθηκε! Θα σου απαντήσουμε το συντομότερο."
+    if request.form.get("_gotcha"):  # κρυφό πεδίο, το συμπληρώνουν μόνο bots
+        return jsonify(message=success)
+
+    fields, error = read_contact_fields()
+    if error:
+        return api_error(error, 400)
+    if too_many_contacts():
+        return api_error("Στάλθηκαν πολλά μηνύματα. Δοκίμασε ξανά αργότερα.", 429)
+
+    if not (MAIL_USER and MAIL_PASSWORD and MAIL_TO):
+        print("--- Μήνυμα φόρμας (δεν στάλθηκε email) ---", contact_text(fields),
+              sep="\n", flush=True)
+        return jsonify(message="Δοκιμαστική λειτουργία: το μήνυμα ελέγχθηκε, "
+                               "αλλά δεν στάλθηκε email.")
+
+    try:
+        with smtplib.SMTP(MAIL_HOST, 587, timeout=15) as server:
+            server.starttls(context=ssl.create_default_context())  # κρυπτογράφηση
+            server.login(MAIL_USER, MAIL_PASSWORD)
+            server.send_message(make_email(fields))
+    except (OSError, smtplib.SMTPException) as error:
+        # Η αιτία φαίνεται μόνο στο τερματικό, όχι στον επισκέπτη.
+        print("Αποτυχία αποστολής email:", error, flush=True)
+        return api_error("Το μήνυμα δεν στάλθηκε. Δοκίμασε ξανά σε λίγο.", 502)
+    return jsonify(message=success)
 
 
 # ---------- Σελίδες ----------

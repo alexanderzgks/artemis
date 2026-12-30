@@ -1,12 +1,12 @@
 // ==========================================================
 //  <site-contact-form> - contact form with strict validation
-//  Sends to Formspree with fetch (the user stays on the page)
+//  Sends to our own server with fetch (the user stays on the page).
+//  The server checks everything again and sends the email.
 // ==========================================================
 
-// Put your own Formspree URL here
-const FORM_ENDPOINT = "https://formspree.io/f/mbgyaepe";
+const FORM_ENDPOINT = "api/contact";
 
-// Allowed groups (the form only accepts these values)
+// Allowed groups (server.py has the same list, change both together)
 const GROUPS = [
     "Δεν είμαι σίγουρος/η",
     "Μικρή Πισίνα (5–7)",
@@ -63,7 +63,7 @@ function checkEmail(value) {
     const v = value.trim();
     if (!v) return "Συμπλήρωσε το email σου.";
     if (v.length > LIMITS.emailMax) return "Το email είναι πολύ μεγάλο.";
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) return "Το email δεν είναι έγκυρο.";
+    if (!/^[a-z0-9_%+-]+(\.[a-z0-9_%+-]+)*@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(v)) return "Το email δεν είναι έγκυρο.";
     return "";
 }
 
@@ -136,8 +136,6 @@ class SiteContactForm extends HTMLElement {
                             maxlength="${LIMITS.messageMax}" required></textarea>
                         <p class="field-error" id="message-error" aria-live="polite" hidden></p>
                     </div>
-
-                    <input type="hidden" name="_subject" value="Νέο μήνυμα από το site του Άρτεμις '78">
 
                     <!-- Honeypot: hidden from people, bots fill it in -->
                     <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
@@ -242,7 +240,7 @@ class SiteContactForm extends HTMLElement {
         data.set("email", data.get("email").trim());
         data.set("message", data.get("message").trim());
         const phone = data.get("phone").trim();
-        data.set("phone", phone ? normalizePhone(phone) : "-");
+        data.set("phone", normalizePhone(phone));
 
         this.button.disabled = true;
         this.button.textContent = "Αποστολή...";
@@ -254,15 +252,16 @@ class SiteContactForm extends HTMLElement {
                 headers: { Accept: "application/json" }
             });
 
+            const result = await res.json();
             if (res.ok) {
                 this.form.reset();
                 this.loadedAt = Date.now();
-                this.setStatus("Το μήνυμα στάλθηκε! Θα σου απαντήσουμε το συντομότερο.", "success");
+                this.setStatus(result.message, "success");
             } else {
-                this.setStatus("Κάτι πήγε στραβά. Δοκίμασε ξανά σε λίγο.", "error");
+                this.setStatus(result.error, "error");
             }
         } catch {
-            this.setStatus("Δεν υπάρχει σύνδεση. Έλεγξε το internet σου και δοκίμασε ξανά.", "error");
+            this.setStatus("Δεν υπάρχει απάντηση από τον server. Δοκίμασε ξανά.", "error");
         } finally {
             this.button.disabled = false;
             this.button.textContent = "Αποστολή μηνύματος";

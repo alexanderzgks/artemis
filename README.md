@@ -37,6 +37,20 @@ python3 server.py demo
 python3 server.py create-user
 ```
 
+## Email της φόρμας επικοινωνίας
+
+Χωρίς ρύθμιση, η φόρμα δουλεύει δοκιμαστικά: το μήνυμα ελέγχεται και τυπώνεται στο
+τερματικό, αλλά δεν στέλνεται email. Για κανονική αποστολή, βάλε στο `server/.env`:
+
+```
+MAIL_USER=το-gmail-που-στέλνει@gmail.com
+MAIL_PASSWORD=κωδικός εφαρμογής της Google
+MAIL_TO=το-email-που-παραλαμβάνει@example.com
+```
+
+Ο κωδικός εφαρμογής φτιάχνεται στο https://myaccount.google.com/apppasswords και θέλει
+επαλήθευση σε 2 βήματα. Δεν είναι ο κανονικός κωδικός του Gmail. Μετά, επανεκκίνησε τον server.
+
 ## Εκκίνηση στον υπολογιστή σου (Linux)
 
 ```bash
@@ -57,6 +71,7 @@ python3 server.py
 |---|---|---|
 | `/blog.html` | Όλοι | Λίστα άρθρων |
 | `/article.html?id=1` | Όλοι | Ένα άρθρο |
+| `/contact.html` | Όλοι | Φόρμα επικοινωνίας |
 | `/login.html` | Γραμματεία, διοίκηση | Σύνδεση |
 | `/admin.html` | Μετά από σύνδεση | Δημιουργία, επεξεργασία, διαγραφή |
 
@@ -71,10 +86,11 @@ python3 server.py
 | `POST /api/articles` | Νέο άρθρο | Ναι | 201, 400, 401, 413 |
 | `PUT /api/articles/5` | Αλλαγή άρθρου | Ναι | 200, 400, 401, 404, 413 |
 | `DELETE /api/articles/5` | Διαγραφή άρθρου και εικόνας | Ναι | 204, 400, 401, 404 |
+| `POST /api/contact` | Στέλνει το μήνυμα της φόρμας με email | Όχι | 200, 400, 429, 502 |
 
-- Τα `POST` και `PUT` δέχονται `multipart/form-data`: `title`, `body` και προαιρετικά `image`.
+- Τα `POST` και `PUT` των άρθρων δέχονται `multipart/form-data`: `title`, `body` και προαιρετικά `image`.
   Στο `PUT`, το `remove_image=1` αφαιρεί την εικόνα.
-- Τα `POST`, `PUT` και `DELETE` χρειάζονται το CSRF token στην κεφαλίδα `X-CSRFToken`.
+- Τα `POST`, `PUT` και `DELETE` των άρθρων χρειάζονται το CSRF token στην κεφαλίδα `X-CSRFToken`.
 - Τα λάθη είναι JSON: `{"error": "μήνυμα στα ελληνικά"}`.
 
 ## GitHub Pages
